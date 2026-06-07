@@ -3,7 +3,7 @@
 const weatherForm = document.querySelector(".weatherForm");
 const cityInput = document.querySelector(".cityInput");
 const card = document.querySelector(".card");
-const apiKey = "YOUR_API_KEY";
+
 
 weatherForm.addEventListener("submit", async event => {
     event.preventDefault();
@@ -26,7 +26,7 @@ weatherForm.addEventListener("submit", async event => {
 });
 
 async function getWeatherData(city){
-    const apiUrl=`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}`
+    const apiUrl = `/api/weather?city=${city}`;
     const response = await fetch(apiUrl)
     
     if(!response.ok){
